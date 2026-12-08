@@ -1,0 +1,178 @@
+.panel {
+  display: grid;
+  gap: 18px;
+}
+
+.upload {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  padding: 14px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+/* Itens de grid não encolhem abaixo do conteúdo por padrão; o campo de arquivo tem
+   largura natural fixa (~300px) e vazava da coluna no tablet. */
+.upload > * {
+  min-width: 0;
+}
+
+.uploadActions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.file {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 4px 0;
+  width: 100%;
+  min-width: 0;
+  color: var(--muted);
+}
+
+/* Botão nativo "Escolher arquivo" com o visual do sistema. */
+.file::file-selector-button {
+  margin-right: 10px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--foreground);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.file::file-selector-button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.group h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 8px;
+  font-size: 0.75rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+@media (max-width: 640px) {
+  .row {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start !important;
+  }
+}
+
+.archived {
+  opacity: 0.7;
+  background: var(--surface-2);
+}
+
+.fileIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.info {
+  display: grid;
+  /* Coluna explícita: sem ela, um nome de arquivo longo alargava a linha no celular. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* A linha de detalhes (arquivo · tamanho · quem enviou) precisa quebrar no celular. */
+.info > * {
+  white-space: normal;
+}
+
+.info a {
+  font-weight: 600;
+  color: var(--foreground);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.info a:hover {
+  color: var(--accent);
+}
+
+.titleLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 2px;
+}
+
+.actions a {
+  text-decoration: none;
+}
+
+.history {
+  margin: 8px 0 0;
+  padding: 8px 0 0 16px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
+.history a {
+  font-weight: 500;
+}
+
+.replace {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}

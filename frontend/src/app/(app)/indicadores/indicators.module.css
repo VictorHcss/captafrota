@@ -1,0 +1,74 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.seg {
+  padding: 6px 12px;
+  border-radius: 7px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.seg:hover {
+  color: var(--foreground);
+}
+
+.segActive {
+  composes: seg;
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.segActive:hover {
+  color: var(--accent-fg);
+}
+
+.stationFilter {
+  display: flex;
+  gap: 8px;
+}
+
+.stationFilter select {
+  width: 220px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 480px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.numTable td:not(:first-child),
+.numTable th:not(:first-child) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

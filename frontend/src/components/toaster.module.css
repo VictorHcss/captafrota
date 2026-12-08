@@ -1,0 +1,92 @@
+.region {
+  position: fixed;
+  z-index: 100;
+  right: 20px;
+  bottom: 20px;
+  display: grid;
+  gap: 10px;
+  width: min(380px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .region {
+    right: 16px;
+    left: 16px;
+    bottom: 16px;
+    width: auto;
+  }
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 12px 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  border-left-width: 4px;
+  background: var(--surface);
+  color: var(--foreground);
+  box-shadow: 0 8px 28px rgba(13, 27, 46, 0.18);
+  font-size: 0.9rem;
+  pointer-events: auto;
+  animation: enter 0.18s ease-out;
+}
+
+.toast > span {
+  flex: 1;
+  padding-top: 1px;
+}
+
+.toast > svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.toast button {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.toast button:hover {
+  background: var(--surface-2);
+}
+
+.success {
+  border-left-color: var(--cf-success);
+}
+
+.success > svg {
+  color: var(--ok-fg);
+}
+
+.error {
+  border-left-color: var(--danger);
+}
+
+.error > svg {
+  color: var(--danger);
+}
+
+.info {
+  border-left-color: var(--accent);
+}
+
+.info > svg {
+  color: var(--accent);
+}
+
+@keyframes enter {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+}

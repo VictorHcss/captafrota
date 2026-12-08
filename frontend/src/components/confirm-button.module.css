@@ -1,0 +1,74 @@
+.dialog {
+  width: min(460px, calc(100vw - 32px));
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--foreground);
+  box-shadow: 0 24px 64px rgba(13, 27, 46, 0.3);
+}
+
+.dialog::backdrop {
+  background: rgba(6, 26, 51, 0.45);
+}
+
+.body {
+  display: flex;
+  gap: 14px;
+  padding: 22px 22px 8px;
+}
+
+.body h2 {
+  margin: 2px 0 6px;
+  font-size: 1.05rem;
+}
+
+.description {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.icon,
+.iconDanger {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.iconDanger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 22px 20px;
+}
+
+.dangerButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 16px;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--danger);
+  color: #fff;
+  cursor: pointer;
+}
+
+.dangerButton:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}

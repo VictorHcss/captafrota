@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="CaptaFrota">
+  <!-- "C" em forma de estrada; o ponto na abertura é o cliente captado. -->
+  <path d="M64.4 23.8 A32 32 0 1 0 64.4 76.2" fill="none" stroke="#0f766e" stroke-width="22" stroke-linecap="round" />
+  <path d="M64.4 23.8 A32 32 0 1 0 64.4 76.2" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-dasharray="13 17" />
+  <circle cx="83" cy="50" r="12" fill="#f97352" />
+</svg>

@@ -1,0 +1,42 @@
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 14px;
+  border-left: 2px solid var(--border);
+  display: grid;
+  gap: 14px;
+}
+
+.timeline li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -20px;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+}
+
+.timeline a {
+  min-width: 0;
+  text-decoration: none;
+  font-size: 0.88rem;
+}
+
+.timeline a:hover strong {
+  color: var(--accent);
+}
+
+.danger {
+  border-color: color-mix(in srgb, var(--danger) 35%, var(--border));
+}

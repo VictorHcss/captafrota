@@ -1,0 +1,223 @@
+.figure {
+  margin: 0;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 8px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.legend span,
+.tooltip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend i,
+.tooltip i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.plot {
+  position: relative;
+  width: 100%;
+}
+
+.plot svg {
+  display: block;
+}
+
+.tick {
+  font-size: 11px;
+  fill: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tooltip {
+  position: absolute;
+  top: 4px;
+  z-index: 2;
+  display: grid;
+  gap: 4px;
+  min-width: 160px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  font-size: 0.82rem;
+  pointer-events: none;
+}
+
+.tooltip span {
+  justify-content: flex-start;
+  color: var(--muted);
+}
+
+.tooltip b {
+  margin-left: auto;
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.tooltipTotal {
+  padding-top: 4px;
+  border-top: 1px solid var(--border);
+}
+
+.tableView {
+  margin-top: 8px;
+  font-size: 0.82rem;
+}
+
+.tableView summary {
+  cursor: pointer;
+  color: var(--muted);
+  width: fit-content;
+}
+
+.tableView table {
+  margin-top: 8px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.tableView th,
+.tableView td {
+  padding: 4px 12px 4px 0;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ---------- Barras horizontais ---------- */
+
+.barList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.barList li {
+  display: grid;
+  grid-template-columns: minmax(90px, 34%) 1fr auto;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.86rem;
+}
+
+.barLabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.barTrack {
+  height: 12px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--viz-grid) 60%, transparent);
+  overflow: hidden;
+}
+
+.barFill {
+  display: block;
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+}
+
+.barValue {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 34px;
+  justify-content: flex-end;
+  font-variant-numeric: tabular-nums;
+}
+
+.barExtra {
+  font-size: 0.76rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.empty {
+  margin: 0;
+  padding: 24px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+/* ---------- Blocos de indicador ---------- */
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.tile {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.tileLabel {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.tileValue {
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.tileHint {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.deltaGood,
+.deltaBad,
+.deltaFlat {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.deltaGood {
+  color: var(--delta-up);
+}
+
+.deltaBad {
+  color: var(--delta-down);
+}
+
+.deltaFlat {
+  color: var(--muted);
+}
+
+.deltaPeriod {
+  font-weight: 400;
+  color: var(--muted);
+}

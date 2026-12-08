@@ -1,0 +1,44 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: captafrota
+      POSTGRES_PASSWORD: captafrota
+      POSTGRES_DB: captafrota
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U captafrota"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      CF_DATABASE_URL: postgresql+psycopg://captafrota:captafrota@db:5432/captafrota
+      CF_JWT_SECRET: ${CF_JWT_SECRET:-dev-only-insecure-secret-change-me-now}
+      CF_CORS_ORIGINS: '["http://localhost:3000"]'
+      CF_UPLOAD_DIR: /data/uploads
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    volumes:
+      - uploads:/data/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    environment:
+      API_URL: http://backend:8000
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
+  uploads:

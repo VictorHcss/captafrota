@@ -1,0 +1,10 @@
+.stripe {
+  display: block;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--cf-primary) 0 70%,
+    var(--cf-highlight) 70% 100%
+  );
+}
